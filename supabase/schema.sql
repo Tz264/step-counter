@@ -64,3 +64,9 @@ CREATE POLICY "Users can delete their own steps"
     ON public.daily_steps
     FOR DELETE
     USING (auth.uid() = user_id);
+
+-- 6. Attribution des privilèges pour le rôle authenticated
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.daily_steps TO authenticated;
+
+
