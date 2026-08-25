@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚶 Step Counter
 
-## Getting Started
+> Une application web moderne et responsive pour suivre manuellement ses pas quotidiens, visualiser sa progression vers l'objectif de 10 000 pas et consulter son historique avec isolation stricte des données (**Supabase RLS**).
 
-First, run the development server:
+---
 
+## 🚀 Stack Technique
+
+* **Framework** : [Next.js](https://nextjs.org/) (App Router, React 19, TypeScript)
+* **Base de données & Auth** : [Supabase](https://supabase.com/) (PostgreSQL + Row Level Security + Supabase Auth)
+* **Styles & Design** : CSS Vanilla moderne avec Glassmorphism, animations fluides et thème sombre émeraude/indigo
+* **Icônes** : [Lucide React](https://lucide.dev/)
+* **Déploiement** : [Vercel](https://vercel.com/)
+
+---
+
+## ✨ Fonctionnalités V1
+
+* 🎯 **Compteur du jour** avec objectif fixé à 10 000 pas.
+* 📊 **Jauge de progression dynamique** avec messages d'encouragement et animation de complétion.
+* ⚡ **Actions rapides** (+500, +1k, +2.5k, -500 pas) et saisie manuelle libre.
+* 📏 **Métriques dérivées** : Distance estimée (km), calories brûlées (kcal) et temps actif (min).
+* 📅 **Historique récent** des 14 derniers jours avec indicateurs d'accomplissement.
+* 🔒 **Sécurité totale (RLS)** : chaque utilisateur ne peut lire ou modifier que ses propres données.
+
+---
+
+## 🛠️ Installation & Démarrage en local
+
+### 1. Cloner le projet & installer les dépendances
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/votre-compte/step-counter.git
+cd step-counter
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configurer les variables d'environnement
+Créez un fichier `.env.local` à la racine :
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://votre-projet.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=votre-cle-anon-publique
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Initialiser la base de données Supabase
+1. Rendez-vous dans votre projet Supabase > **SQL Editor**.
+2. Copiez et collez le contenu du fichier [`supabase/schema.sql`](supabase/schema.sql).
+3. Cliquez sur **Run** pour créer la table `daily_steps`, les contraintes et les règles RLS.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Lancer le serveur de développement
+```bash
+npm run dev
+```
+Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🌐 Déploiement sur Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Poussez votre code sur **GitHub**.
+2. Connectez-vous sur [Vercel](https://vercel.com/) et importez votre dépôt.
+3. Dans la section **Environment Variables**, ajoutez :
+   * `NEXT_PUBLIC_SUPABASE_URL`
+   * `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Cliquez sur **Deploy**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Important (Supabase Auth)** :
+> Dans votre dashboard Supabase > **Authentication** > **URL Configuration** :
+> * Définissez **Site URL** avec l'adresse de votre site Vercel (ex: `https://step-counter.vercel.app`).
+> * Ajoutez `https://step-counter.vercel.app/auth/callback` dans les **Redirect URLs**.
